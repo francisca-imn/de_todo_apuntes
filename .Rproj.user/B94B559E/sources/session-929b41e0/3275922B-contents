@@ -145,7 +145,7 @@ execute:
 
 ## Git y GitHub
 
-*Git* es un sistema de control de versiones distribuido, creado en 2005 por Linus Torvalds, el mismo desarrollador detrás de Linux. Su objetivo principal es permitir a los equipos trabajar de forma eficiente en proyectos de software, cntrolando los cambios en el código y facilitando la colaboración.
+*Git* es un sistema de control de versiones distribuido, creado en 2005 por Linus Torvalds, el mismo desarrollador detrás de Linux. Su objetivo principal es permitir a los equipos trabajar de forma eficiente en proyectos de software, controlando los cambios en el código y facilitando la colaboración.
 
 Características claves: Historial completo y trazabilidad, trabajo en ramas, desarrollo distribuido y recuperación de versiones.
 
@@ -153,7 +153,7 @@ Características claves: Historial completo y trazabilidad, trabajo en ramas, de
 
 Funciones destacadas: repositorios remotos, pull requests para facilitar la revisión de código antes de ser fusionado, gestión de proyectos e integración continua (compatible con herramientas de CI/CD como GitHub Actions, Jenkins y Travis CI).
 
-### Comandos básicos
+### Conectar un repositorio de GitHub a uno local
 
 Recomiendo crear un repositorio en GitHub, público o privado, como prefieras. Yo lo que hago siempre es conectar ese repositorio recién creado a alguna carpeta local, para eso, desde la terminal (de RStudio o terminal directamente):
 
@@ -161,8 +161,39 @@ Recomiendo crear un repositorio en GitHub, público o privado, como prefieras. Y
 git init
 git remote add origin https://github.com/francisca-imn/de_todo_apuntes.git
 git status 
-git add .    # o lo que quiera
+git add .                    # o lo que quiera
 git commit -m "first commit"
-git push -u origin main
+git push -u origin main      # acá le digo la rama main, pero puede ser otra
 ````
 
+El `-m` viene de *message* y sirve para escribir la descripción de cambios directamente en la línea de comandos.
+
+### Ramas o branch
+
+*Fuente: https://docs.github.com/es/pull-requests/reference/branches*
+
+Es una línea independiente de desarrollo dentro de un repositorio de Git/GitHub que te permite trabajar en cambios sin afectar el código principal (rama main). Sirven para:
+
+- Proteger el código establa de la rama principal (main o master)
+- Para trabajar en paralelo, si es que varias personas pueden desarrollar funciones distintas al mismo tiempo sin tocar el trabajo de otro
+- Para revisar antes de unir, con GitHub, se puede abrir un `Pull Request` para revisar los cambios de las ramas y luego fusionarlos (`merge`) con la rama principal.
+
+````yaml
+git branch   # muestra ramas locals
+git switch -c nombre-rama   # crea una rama nueva y te pasa a ella, moderno y exclusivo para para cambiar y crear ramas
+git checkout -b nombre-rama   # lo mismo que arriba
+git switch main  # vuelve a la rama principal
+git merge nombre-rama   # une los cambios de esa rama a la rama en la que estamos parados
+````
+
+Para entender: `-c`de *create* se usa con *switch*, que indice crea y cambiate a esa rama. El `-b` de *branch* es más sintanxis tradicional, hace lo mismo que el anterior.
+
+Cuando estés en la rama que desees, haces lo mismo para commitear un cambio y pushearlo, pero ahora con `git push -u origin nombre-rama`.
+
+### Pull Request
+
+Es una solicitud de extracción o incorporación. Cuando subimos algo a GitHub a partir de una rama diferente a la main, aparece un recuadr destacado de `Compare & pull request`, si no aparece, podemos ir a la pestaña "Pull Request".
+
+### Archivos importantes
+
+- `gitignore`: 
