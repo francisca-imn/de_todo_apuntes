@@ -1,0 +1,165 @@
+---
+title: "Organización"
+author: "Francisca M. Narbona"
+format: 
+  html:
+    theme: cerulean
+    toc: true
+    page-layout: full
+    code-line-numbers: true
+    number-sections: true
+execute:
+  echo: true
+  warning: false
+  error: false
+  include: true
+editor: visual
+---
+
+# Introducción
+
+HTML para llevar registro de todo lo que hago, para organizar mi vida. Privado. La idea es usar lo menos posible la IA, o bien, sólo para responder consultas específicas. Quiero aprender realmente lo que se supone que yo sé usar. Este documento está basado en lograr objetivos de diferentes aspectos de mi vida.
+
+# Contenidos
+
+## Quarto
+
+Posit en su conferencia del 2022 anunció la creación de Quarto, un nuevo sistema de publicación científica y técnica de código abierto que funciona con R, Python, Julia, JavaScript y muchos otros lenguajes, para la creación de documentos dinámicos como artículos, presentaciones, páginas web, blogs, y libros en HTML (como este), PDF, MS Word, ePub, y muchos más. El objetivo de Quarto aparte de manejar diferentes lenguajes es poder trabajar en diferentes IDEs (Entornos de Desarrollo Integrado), como lo es Jupyter, VSC (Visual Studio Code) y RStudio (yop).
+
+Para usar Quarto hay que descargarlo e instalarlo: https://quarto.org/docs/get-started/.
+
+*Fuente de información: https://estadisticaun.github.io/ManualQuarto/*
+
+*Según Gemini: Versiones más recientes de RStudio traen Quarto integrado y no es necesario instalarlo aparte. En otros IDEs sí hay que instalarlo. Si voy a exportar a PDF y necesito una distribución de LaTeX, por ejemplo, sí requiero instalarlo y además reqeriría algo como TinyTeX ('quarto install tinytex').*
+
+### YAML
+
+Configuraión previa del archivo Quarto. Set de instrucciones que le dice a Quarto cómo procesar y presentar mi documento. Ejemplos de un YAML syntax elements:
+
+```yaml
+# Simple key-value
+title: "My First Quarto Document"
+
+# List items (using hyphens)
+author:
+  - "Jane Smith"
+  - "John Doe"
+
+# Nested structures
+format:
+  html:
+    toc: true
+    number-sections: true
+```
+
+El anterior es general, a continuación un ejemplo de un HTML Output Example, ya que ahora estoy generando un HTML. En el siguiente link hay más información para otros formatos: https://rpubs.com/drgregmartin/1266674
+
+````yaml
+format:
+  html:
+    theme: cosmo
+    css: custom.css
+    toc: true                   # table of contents
+    toc-depth: 3
+    toc-location: left
+    toc-title: "Contents"
+    code-fold: true
+    code-tools: true
+    code-copy: true
+    code-line-numbers: true
+    number-sections: true
+    number-depth: 3
+    fig-width: 8
+    fig-height: 6
+    fig-format: svg
+    fig-dpi: 300
+    embed-resources: true
+    page-layout: article
+    fontsize: 1.1em
+    linestretch: 1.5
+    title-block-banner: true
+    smooth-scroll: true
+    anchor-sections: true
+    search: true
+````
+Para escribir el cuadro anterior, que no es código de R, ni Python, ni nada, se abre un chunk de yaml. se abre con "\`\`\`\`yaml" y se cierra con "\`\`\`\`" 
+
+#### theme
+
+El `theme: cosmo` es moderno y pulcro. También está:
+
+- `default`: Clean, minimal styling
+- `flatly`: Flat design with bold colors (diseño plano con colores intensos)
+- `journal`: Traditional academic style
+- `lumen`: Light and airy design
+- `sandstone`: Friendly and accessible
+- `simplex`: Minimalist but refined
+- `spacelab`: Industrial and practical
+- `yeti`: Modern and versatile
+- y muchos más... *link: https://quarto.org/docs/output-formats/html-themes.html*
+
+#### page-layout
+
+Para el `page-layout` hay diferentes opciones según los márgenes del html:
+
+- `article`: Fixed-width, centered layout (default) - Best for reading-focused content - Maximum width of about 900px
+- `full`: Full browser width - Useful for dashboards - Content uses all available space
+- `custom`: Define your own width - Requires additional CSS specifications - Allows for precise control of layout
+
+Hay muchas cosas más para revisar! Por mientras estoy bien con mi HTML :). 
+
+#### Language and bibliography
+
+````yaml
+lang: en-US
+bibliography: references.bib
+csl: apa.csl
+cite-method: citeproc
+link-citations: true
+link-bibliography: true
+reference-location: margin
+citation-location: margin
+````
+#### Execute options
+
+````yaml
+execute:
+  echo: true        # Show code chunks
+  eval: true        # Evaluate code chunks
+  warning: false    # Hide warnings
+  message: false    # Hide messages
+  error: false      # Hide error messages
+  include: true     # Include chunk output
+  cache: true       # Cache results
+  freeze: auto      # Auto-freeze computational output
+  fig-path: "figures/"  # Path for generated figures
+  fig-format: "png"    # Default figure format
+````
+
+### Ayudas de escritura
+
+- Cursiva: Con un asterisco a cada lado.
+- Negrita: Con dos asteriscos a cada lado.
+- Resaltar una variable en texto: Con un \` a cada lado. Para harcelo: option + 2da tecla a la derecha de la Ñ. Si quiero escribir un tilde al revés y que no me lo tome como variable, poner un slash al revés antes.
+- Si un chunk no lleva llaves { }, no se corre el código, solo lo muestra como tal en el HTML.
+
+## Git y GitHub
+
+*Git* es un sistema de control de versiones distribuido, creado en 2005 por Linus Torvalds, el mismo desarrollador detrás de Linux. Su objetivo principal es permitir a los equipos trabajar de forma eficiente en proyectos de software, cntrolando los cambios en el código y facilitando la colaboración.
+
+Características claves: Historial completo y trazabilidad, trabajo en ramas, desarrollo distribuido y recuperación de versiones.
+
+*GitHub* es una plataforma en la nube que almacena y gestiona repositorios Git. Fue fundada en 2008 y adquirida por Microsoft en 2018. Su propósito es simplificar la colaboración entre desarrolladores y mejorar la calidad del software a través de herramientas como pull requests, gestión de issues y automatización de despliegues. 
+
+Funciones destacadas: repositorios remotos, pull requests para facilitar la revisión de código antes de ser fusionado, gestión de proyectos e integración continua (compatible con herramientas de CI/CD como GitHub Actions, Jenkins y Travis CI).
+
+### Comandos básicos
+
+Recomiendo crear un repositorio en GitHub, público o privado, como prefieras. Yo lo que hago siempre es conectar ese repositorio recién creado a alguna carpeta local, para eso, desde la terminal (de RStudio o terminal directamente):
+
+````yaml
+git init
+git remote add origin https://github.com/francisca-imn/de_todo_apuntes.git
+git push -u origin main
+````
+
